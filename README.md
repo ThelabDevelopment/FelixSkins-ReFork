@@ -1,23 +1,11 @@
-# FelixSkin v1.2.3 - Minecraft Fabric Mod
+# FelixSkin
 
-A client-only Fabric mod for Minecraft 1.20.1 that allows players to drag and drop PNG skin files directly into the game and apply them immediately without restarting.
-
-## ✨ Features
-
-- **🎯 Drag & Drop Interface**: Open GUI with K key, drag PNG files from your OS into the drop zone
-- **⚡ Immediate Application**: Skins are applied instantly to your player model
-- **🎨 HD Support**: Supports skins of any resolution (128x128, 256x256, 512x512, etc.)
-- **🤖 Auto-Detection**: Automatically detects slim (Alex) vs classic (Steve) models based on filename
-  - Files containing `_slim` or `_alex` → Alex model
-  - All other files → Steve model
-- **🌐 Client-Only**: No server-side changes required
-- **💾 Memory Efficient**: Proper cleanup of old textures to prevent memory leaks
-
+A client-only Fabric mod for Minecraft that allows players to drag and drop PNG skin files directly into the game and apply them immediately without restarting.
 ## 📋 Requirements
 
-- Minecraft 1.20.1
-- Fabric Loader 0.16.12+
-- Fabric API 0.92.6+
+- Minecraft 1.20.1+
+- Fabric Loader 0.16.12+ Or Forge in 1.20.1-1.20.4 Or even Neoforge newer i guess 46+
+- Fabric API 0.92.6+ & Forgified Fabric API
 - Java 17+
 
 ## 🚀 Installation
@@ -75,46 +63,10 @@ The built mod will be available in:
 
 ## 🏗️ Project Structure
 
-```
-src/
-├── client/java/xyz/felixcraft/felixskin/
-│   ├── FelixSkinClient.java          # Main mod entry point
-│   ├── gui/
-│   │   └── SkinManagerScreen.java    # Main GUI screen
-│   ├── skin/
-│   │   └── SkinManager.java          # Skin loading and management
-│   ├── config/
-│   │   └── FelixSkinConfig.java      # Configuration management
-│   └── mixins/
-│       └── PlayerSkinMixin.java      # Player rendering mixin
-└── main/resources/
-    ├── fabric.mod.json               # Mod metadata
-    ├── felixskin.mixins.json         # Mixin configuration
-    └── assets/felixskin/
-        ├── lang/en_us.json           # Language file
-        └── icon.png                  # Mod icon
-```
+(Undergoing Restructure)
 
 ## 🔧 Technical Details
-
-### Mixin Integration
-
-The mod uses Fabric Mixin to intercept:
-- `AbstractClientPlayerEntity.getSkinTexture()` - Returns custom texture identifier
-- `AbstractClientPlayerEntity.isSlim()` - Returns custom slim model flag
-
-### Texture Management
-
-- Custom skins are loaded as `NativeImage` and converted to `NativeImageBackedTexture`
-- Textures are registered with unique identifiers: `felixskin:dynamic/{player-uuid}`
-- Old textures are properly cleaned up to prevent memory leaks
-
-### GLFW Integration
-
-- Uses GLFW drop callback to receive file drops from the OS
-- Safely handles file path encoding and validation
-- Only accepts PNG files with reasonable size limits
-
+Undergoing Too
 ## ⚠️ Troubleshooting
 
 ### Common Issues
@@ -130,7 +82,7 @@ Check the Minecraft logs for any error messages. The mod logs important events w
 
 ## 📞 Support
 
-- **GitHub**: https://github.com/edoren/SkinChanger
+- **GitHub**: https://github.com/dotprepare/felixskins
 - **Discord**: Join our community for support
 - **Issues**: Report bugs on GitHub Issues
 
